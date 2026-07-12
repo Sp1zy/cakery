@@ -1234,9 +1234,18 @@ footer {
 /* The Animated Display Asymmetric Grid Layout Setup */
 .testimonials-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    /* On mobile/tablet, let cards wrap naturally based on space */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 30px;
     align-items: start;
+}
+
+/* Fix for larger desktop screens (MacBooks, Laptops, and PC Monitors) */
+@media (min-width: 900px) {
+    .testimonials-grid {
+        /* Forces exactly 3 equal columns side-by-side so nothing sits alone below */
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 .testimonial-card {
@@ -1323,4 +1332,87 @@ footer {
     color: #8b5a2b;
     margin: 0;
     font-weight: 500;
+}
+
+/* ======================================================= */
+/* MOBILE RESPONSIVE NAVIGATION ENGINE                     */
+/* ======================================================= */
+@media screen and (max-width: 768px) {
+    
+    header {
+        display: flex;
+        flex-direction: column; /* Stacks the logo on top, and nav menu below it */
+        align-items: center;
+        gap: 15px;
+        padding: 15px 10px;
+        text-align: center;
+    }
+
+    header .logo {
+        max-height: 50px; /* Keeps your logo neat on small mobile screens */
+        margin: 0 auto;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;       /* Crucial: Allows items to wrap to a new line if they run out of space */
+        justify-content: center;
+        gap: 10px 15px;        /* Spacing between row items and stacked items */
+        width: 100%;
+    }
+
+    nav a {
+        font-size: 0.95rem;    /* Makes text slightly more readable on small glass viewports */
+        padding: 6px 10px;
+        background-color: rgba(255, 255, 255, 0.4); /* Subtle backing so links are easy to tap */
+        border-radius: 4px;
+        display: inline-block;
+    }
+
+    /* Gives the shopping bag extra visual prominence on mobile layouts */
+    .cart-nav-link {
+        background-color: #e8dcd6 !important; /* Uses a soft matching accent theme color */
+        font-weight: bold;
+    }
+}
+
+/* ==========================================================================
+   SECTION CONTRACTION ENGINE (TIGHTER GAP MECHANICS)
+   ========================================================================== */
+
+/* 1. Tighten Desktop Layout Containers */
+.layout-container {
+    margin: 60px auto !important; /* Cut down from 120px to pull sections closer */
+}
+
+.section-header, .section-center-header {
+    margin-bottom: 32px !important; /* Cut down from 56px to pull content up to its title */
+}
+
+/* 2. Tighten Asymmetric and Feature Grid Gaps */
+.capabilities-asymmetric-grid,
+.service-grid,
+.triple-value-grid,
+.portfolio-grid {
+    margin-top: 24px !important; /* Cut down from 48px */
+    gap: 20px !important; /* Slightly crisper card nesting spacing */
+}
+
+/* 3. Universal Mobile Viewport Section Compactor */
+@media (max-width: 768px) {
+    .layout-container {
+        margin: 32px auto !important; /* Drastically reduces dead scrolling space on phones */
+    }
+    
+    .section-header, .section-center-header {
+        margin-bottom: 24px !important;
+    }
+
+    .capabilities-asymmetric-grid,
+    .service-grid,
+    .triple-value-grid,
+    .portfolio-grid,
+    [class*="-grid"] {
+        gap: 16px !important; /* Snug, clean mobile card grouping */
+    }
 }
