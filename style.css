@@ -1377,42 +1377,60 @@ footer {
 }
 
 /* ==========================================================================
-   SECTION CONTRACTION ENGINE (TIGHTER GAP MECHANICS)
+   CAKERY COMPACTOR ENGINE (TIGHTER VIEWPORT GAP MODIFICATIONS)
    ========================================================================== */
 
-/* 1. Tighten Desktop Layout Containers */
-.layout-container {
-    margin: 60px auto !important; /* Cut down from 120px to pull sections closer */
+/* 1. Tighten Main Page Containers & Product Category Headings */
+main {
+    padding: 15px 20px !important; /* Cut down from 40px to pull content up toward header */
 }
 
-.section-header, .section-center-header {
-    margin-bottom: 32px !important; /* Cut down from 56px to pull content up to its title */
+main > h1:first-of-type {
+    margin-top: 10px !important;
+    margin-bottom: 20px !important; /* Cut down from 40px */
 }
 
-/* 2. Tighten Asymmetric and Feature Grid Gaps */
-.capabilities-asymmetric-grid,
-.service-grid,
-.triple-value-grid,
-.portfolio-grid {
-    margin-top: 24px !important; /* Cut down from 48px */
-    gap: 20px !important; /* Slightly crisper card nesting spacing */
+.category-title {
+    margin: 25px 0 15px 0 !important; /* Cut down from 50px top / 30px bottom */
 }
 
-/* 3. Universal Mobile Viewport Section Compactor */
-@media (max-width: 768px) {
-    .layout-container {
-        margin: 32px auto !important; /* Drastically reduces dead scrolling space on phones */
+/* 2. Compact the Hero & About Page Split Content Gaps */
+.hero-split-container,
+.about-story-container {
+    padding-top: 20px !important;   /* Pulls the layout closer to the header */
+    padding-bottom: 20px !important;/* Pulls the footer up closer */
+    gap: 24px !important;           /* Brings visual layout frames tighter together */
+    min-height: auto !important;    /* Breaks large empty viewport stretching heights */
+}
+
+/* 3. Tighten Product Customizer Workflow & Grid Rows */
+.builder-intro {
+    margin-bottom: 24px !important; /* Cut down from 50px */
+}
+
+.builder-workspace {
+    gap: 20px !important; /* Cut down from 40px */
+}
+
+.testimonials-section {
+    padding-top: 30px !important;
+    padding-bottom: 30px !important; /* Cut down from 80px pads */
+}
+
+/* 4. Ultra-Responsive Compact Mobile Optimization Overrides */
+@media screen and (max-width: 768px) {
+    .hero-split-container,
+    .about-story-container,
+    .builder-section,
+    .testimonials-section {
+        padding: 24px 16px !important; /* Safe, compact layout padding for phones */
+        gap: 20px !important;
     }
     
-    .section-header, .section-center-header {
-        margin-bottom: 24px !important;
-    }
-
-    .capabilities-asymmetric-grid,
-    .service-grid,
-    .triple-value-grid,
-    .portfolio-grid,
-    [class*="-grid"] {
-        gap: 16px !important; /* Snug, clean mobile card grouping */
+    .product-grid,
+    .testimonials-grid,
+    .options-grid {
+        gap: 16px !important; /* Snug card layout formatting */
+        margin-bottom: 20px !important;
     }
 }
