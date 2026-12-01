@@ -1,0 +1,18 @@
+{
+  "name": "munamii-cakery",
+  "private": true,
+  "description": "Static bakery site: menu, cake builder, shared bag and order requests. No build step.",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve -l 5192 .",
+    "test": "node --test tests/",
+    "lint": "html-validate \"*.html\"",
+    "check": "npm run lint && npm test"
+  },
+  "devDependencies": {
+    "html-validate": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

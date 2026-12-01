@@ -1,86 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Our Story | Munamii Cakery</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our story — Munamii Cakery</title>
+  <meta name="description" content="Munamii Cakery is a small Malmö bakery making cakes and cupcakes to order, from scratch, in small batches.">
+  <meta name="theme-color" content="#fdf7f0">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Munamii Cakery">
+  <meta property="og:title" content="Our story — Munamii Cakery">
+  <meta property="og:description" content="Munamii Cakery is a small Malmö bakery making cakes and cupcakes to order, from scratch, in small batches.">
+  <meta property="og:image" content="https://sp1zy.github.io/cakery/assets/img/hero-960.webp">
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/pages/about.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <header>
-        <img src="images.jpeg" alt="Munamii Cakery logo" class="logo">
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="products.html">Products</a>
-            <a href="contact.html">Contact</a>
-            <a href="builder.html">Cake Builder</a>
-            <a href="products.html" class="cart-nav-link">
-                🛒 Bag (<span class="cart-badge">0</span>)
-            </a>
-        </nav>
-    </header>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="assets/logo-mark.svg" alt="" width="40" height="45">
+        <span class="brand__text">Munamii <em>cakery</em></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Menu</a></li>
+          <li><a href="builder.html">Cake builder</a></li>
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="contact.html">Order &amp; contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <button class="bag-button" type="button" data-bag-open aria-label="Open bag, 0 items">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bag"></use></svg>
+          <span class="bag-button__label">Bag</span>
+          <span class="bag-button__count" data-bag-count>0</span>
+        </button>
+        <button class="nav-toggle icon-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+          <svg class="icon icon--open" aria-hidden="true" focusable="false"><use href="assets/icons.svg#menu"></use></svg>
+          <svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="assets/icons.svg#close"></use></svg>
+          <span class="sr-only">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <main>
-        <!-- ======================================================= -->
-        <!-- THE ABOUT PREVIEW STORY Overhaul                       -->
-        <!-- ======================================================= -->
-        <section class="about-story-container">
-            
-            <!-- Left Column: Elegant Storytelling Content & Timeline Details -->
-            <div class="about-story-left">
-                <span class="about-tagline">🎨 Behind the Counter</span>
-                <h1>Crafting Sweet Memories from the Heart of Sweden</h1>
-                <p class="about-lead-text">What started as a simple passion for blending local organic ingredients into home-baked treats has evolved into Sweden's premier boutique cakery design studio.</p>
-                
-                <p>At Munamii Cakery, we believe that a cake shouldn't just be a centerpiece; it should be an unforgettable sensory experience. Every layer is meticulously baked from scratch, every frosting wave is sculpted by hand, and every design is tailored explicitly to tell your personal celebratory story.</p>
-                
-                <!-- Micro-Timeline Component to showcase design/layout skill to clients -->
-                <div class="brand-milestones">
-                    <div class="milestone-item">
-                        <div class="milestone-dot"></div>
-                        <div class="milestone-info">
-                            <h4>Artisan Sourcing</h4>
-                            <p>We source only organic Madagascar vanilla, premium Belgian chocolates, and locally harvested Andalusian fruits.</p>
-                        </div>
-                    </div>
-                    <div class="milestone-item">
-                        <div class="milestone-dot"></div>
-                        <div class="milestone-info">
-                            <h4>Bespoke Excellence</h4>
-                            <p>Every single cake undergoes an absolute, custom architectural design review before leaving our kitchen doors.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Right Column: Visual Layout Mastery Overlap -->
-            <div class="about-story-right">
-                <div class="about-image-frame">
-                    <!-- High-quality baker/pastry placeholder image -->
-                    <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80" alt="Baking Artisan at work" class="main-about-img">
-                    
-                    <!-- Overlapping Signature Accent Component Block -->
-                    <div class="artisan-badge-card">
-                        <h5>Munamii Promise</h5>
-                        <p>100% Preservative Free & Handcrafted Daily</p>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-links">
-            <a href="https://instagram.com" target="_blank">Instagram</a> | 
-            <a href="https://facebook.com" target="_blank">Facebook</a>
+  <main id="main" tabindex="-1">
+    <section class="page-intro">
+      <div class="container about">
+        <div class="about__copy">
+          <p class="eyebrow">Our story</p>
+          <h1>From an Instagram hobby to a bakery on Södra Förstadsgatan</h1>
+          <p class="lead">Munamii started as weekend baking for friends and a handful of followers on Instagram. Orders kept coming, so we opened a small kitchen in Malmö where everything is still made by hand.</p>
+          <p>We bake to order instead of filling a display case. That means less waste, and it means your cake was made for you — usually the day before you pick it up.</p>
         </div>
-        <div class="footer-email">
-            Contact us via email: <a href="mailto:info@munamiicakery.com">info@munamiicakery.com</a>
-        </div>
-    </footer>
+        <figure class="about__media">
+          <img src="assets/img/about-960.webp" srcset="assets/img/about-480.webp 480w, assets/img/about-960.webp 960w"
+               sizes="(min-width: 900px) 480px, 90vw" width="960" height="640" alt="Two bakers laughing while they prepare dough in a bright kitchen">
+        </figure>
+      </div>
+    </section>
 
+    <section class="section section--tinted" aria-labelledby="values-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">What we care about</p>
+          <h2 id="values-title">Three things we don't compromise on</h2>
+        </div>
+        <ul class="values" role="list">
+          <li class="value">
+            <svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="assets/icons.svg#heart"></use></svg>
+            <h3>Made from scratch</h3>
+            <p>Real butter, free-range eggs and no ready-made mixes. Our buttercream is just butter, sugar and flavour.</p>
+          </li>
+          <li class="value">
+            <svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"></use></svg>
+            <h3>Baked to order</h3>
+            <p>Every order is baked for its pickup day. Two days' notice lets us do that properly.</p>
+          </li>
+          <li class="value">
+            <svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="assets/icons.svg#info"></use></svg>
+            <h3>Clear about allergens</h3>
+            <p>Every item on the menu lists what it contains. Ask us about anything — we'd rather you knew.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="visit-title">
+      <div class="container cta-band">
+        <div>
+          <h2 id="visit-title">Come and say hej</h2>
+          <p>Pickup Tuesday–Saturday, 09:00–14:00 at Södra Förstadsgatan 00, Malmö.</p>
+        </div>
+        <a class="btn btn--primary" href="contact.html">Order &amp; contact</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <p class="site-footer__brand">Munamii <em>cakery</em></p>
+        <p>Small-batch cakes and cupcakes, baked to order in Malmö.</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Visit</h2>
+        <p>Södra Förstadsgatan 00<br>211 43 Malmö</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Pickup hours</h2>
+        <p>Tue–Sat 09:00–14:00<br>Sun–Mon closed</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Contact</h2>
+        <p><a href="mailto:orders@munamii-cakery.example">orders@munamii-cakery.example</a></p>
+      </div>
+    </div>
+    <div class="container site-footer__base">
+      <p>© <span data-year>2026</span> Munamii Cakery — a fictional bakery.</p>
+      <p>Portfolio project by <a href="https://github.com/Sp1zy/cakery">Christian Stråhle</a></p>
+    </div>
+  </footer>
+
+  <div id="live-region" class="sr-only" role="status" aria-live="polite"></div>
 </body>
 </html>

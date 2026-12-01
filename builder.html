@@ -1,170 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Cake Builder | Munamii Cakery</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cake builder — Munamii Cakery</title>
+  <meta name="description" content="Design your own celebration cake: choose size, flavour, finish and a message, see a live preview and price, then add it to your bag.">
+  <meta name="theme-color" content="#fdf7f0">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Munamii Cakery">
+  <meta property="og:title" content="Cake builder — Munamii Cakery">
+  <meta property="og:description" content="Design your own celebration cake: choose size, flavour, finish and a message, see a live preview and price, then add it to your bag.">
+  <meta property="og:image" content="https://sp1zy.github.io/cakery/assets/img/hero-960.webp">
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/pages/builder.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <header>
-        <img src="images.jpeg" alt="Munamii Cakery logo" class="logo">
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="products.html">Products</a>
-            <a href="contact.html">Contact</a>
-            <a href="builder.html" style="color: #e88b88; border-bottom: 2px solid #e88b88;">Cake Builder</a>
-            <a href="products.html" class="cart-nav-link">
-                🛒 Bag (<span class="cart-badge">0</span>)
-            </a>
-        </nav>
-    </header>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="assets/logo-mark.svg" alt="" width="40" height="45">
+        <span class="brand__text">Munamii <em>cakery</em></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Menu</a></li>
+          <li><a href="builder.html">Cake builder</a></li>
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="contact.html">Order &amp; contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <button class="bag-button" type="button" data-bag-open aria-label="Open bag, 0 items">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bag"></use></svg>
+          <span class="bag-button__label">Bag</span>
+          <span class="bag-button__count" data-bag-count>0</span>
+        </button>
+        <button class="nav-toggle icon-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+          <svg class="icon icon--open" aria-hidden="true" focusable="false"><use href="assets/icons.svg#menu"></use></svg>
+          <svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="assets/icons.svg#close"></use></svg>
+          <span class="sr-only">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <main>
-        <section class="builder-section">
-            <div class="builder-intro">
-                <span class="hero-tagline">✨ Custom Design Studio</span>
-                <h1>Design Your Dream Celebration Cake</h1>
-                <p>Select your options below to see a live visual configuration and pricing breakdown instantly.</p>
-            </div>
+  <main id="main" tabindex="-1">
+    <section class="page-intro">
+      <div class="container">
+        <p class="eyebrow"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sparkle"></use></svg> Cake builder</p>
+        <h1>Design your own cake</h1>
+        <p class="lead">Three choices and an optional message. The preview and price update as you go.</p>
+      </div>
+    </section>
 
-            <div class="builder-workspace">
-                <!-- Left Side: Interactive Step-by-Step Selection Grid -->
-                <div class="builder-steps-container">
-                    
-                    <!-- Step 1: Tier Size selection -->
-                    <div class="step-card-block">
-                        <div class="step-header">
-                            <span class="step-number">1</span>
-                            <h3>Choose Cake Scale & Layers</h3>
-                        </div>
-                        <div class="options-grid">
-                            <div class="option-card active" data-type="size" data-value="1-Tier Petite" data-price="45">
-                                <span class="option-icon">🎂</span>
-                                <h4>1-Tier Petite</h4>
-                                <p>Serves 8-12 guests</p>
-                                <span class="option-price-tag">+€45.00</span>
-                            </div>
-                            <div class="option-card" data-type="size" data-value="2-Tier Celebration" data-price="85">
-                                <span class="option-icon">🎂✨</span>
-                                <h4>2-Tier Celebration</h4>
-                                <p>Serves 20-30 guests</p>
-                                <span class="option-price-tag">+€85.00</span>
-                            </div>
-                            <div class="option-card" data-type="size" data-value="3-Tier Grand Luxury" data-price="160">
-                                <span class="option-icon">🏰</span>
-                                <h4>3-Tier Grand Luxury</h4>
-                                <p>Serves 50-70 guests</p>
-                                <span class="option-price-tag">+€160.00</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Step 2: Flavor Profile selection -->
-                    <div class="step-card-block">
-                        <div class="step-header">
-                            <span class="step-number">2</span>
-                            <h3>Select Gourmet Flavor Paste</h3>
-                        </div>
-                        <div class="options-grid">
-                            <div class="option-card active" data-type="flavor" data-value="Belgian Dark Chocolate" data-price="0">
-                                <span class="option-icon">🍫</span>
-                                <h4>Belgian Chocolate</h4>
-                                <p>Fudge sponge & ganache filling</p>
-                                <span class="option-price-tag">Included</span>
-                            </div>
-                            <div class="option-card" data-type="flavor" data-value="Madagascar Vanilla & Raspberry" data-price="5">
-                                <span class="option-icon">🍓</span>
-                                <h4>Madagascar Vanilla</h4>
-                                <p>Fresh raspberries & buttercream</p>
-                                <span class="option-price-tag">+€5.00</span>
-                            </div>
-                            <div class="option-card" data-type="flavor" data-value="Salted Caramel Praline" data-price="10">
-                                <span class="option-icon">🍯</span>
-                                <h4>Salted Caramel Praline</h4>
-                                <p>Toasted crunch crushed nuts</p>
-                                <span class="option-price-tag">+€10.00</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Step 3: Frosting Styling/Theme Selection -->
-                    <div class="step-card-block">
-                        <div class="step-header">
-                            <span class="step-number">3</span>
-                            <h3>Design & Occasion Aesthetic</h3>
-                        </div>
-                        <div class="options-grid">
-                            <div class="option-card active" data-type="style" data-value="Minimalist Naked Style" data-price="0">
-                                <span class="option-icon">🌿</span>
-                                <h4>Rustic Naked Cake</h4>
-                                <p>Scraped icing with botanical greens</p>
-                                <span class="option-price-tag">Included</span>
-                            </div>
-                            <div class="option-card" data-type="style" data-value="Luxury Gold Leaf Shimmer" data-price="25">
-                                <span class="option-icon">👑</span>
-                                <h4>Luxury Gold Shimmer</h4>
-                                <p>Edible 24k gold leaf accents</p>
-                                <span class="option-price-tag">+€25.00</span>
-                            </div>
-                            <div class="option-card" data-type="style" data-value="Extravagant Floral Cascade" data-price="40">
-                                <span class="option-icon">🌸</span>
-                                <h4>Floral Cascade</h4>
-                                <p>Hand-sculpted organic fresh blooms</p>
-                                <span class="option-price-tag">+€40.00</span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Right Side: Live Summary & Price Panel Tracker -->
-                <div class="builder-summary-sidebar">
-                    <div class="sticky-summary-box">
-                        <h3>Configuration Summary</h3>
-                        
-                        <div class="summary-receipt">
-                            <div class="receipt-row">
-                                <span class="receipt-label">Scale Base:</span>
-                                <strong id="summary-size">1-Tier Petite</strong>
-                            </div>
-                            <div class="receipt-row">
-                                <span class="receipt-label">Flavor Stack:</span>
-                                <strong id="summary-flavor">Belgian Dark Chocolate</strong>
-                            </div>
-                            <div class="receipt-row">
-                                <span class="receipt-label">Aesthetic Styling:</span>
-                                <strong id="summary-style">Minimalist Naked Style</strong>
-                            </div>
-                        </div>
-
-                        <div class="summary-total">
-                            <span>Estimated Total:</span>
-                            <span id="builder-total-price">€45.00</span>
-                        </div>
-
-                        <button id="book-custom-cake-btn" class="checkout-btn">Book Custom Design Setup</button>
-                        <p class="sidebar-disclaimer">Our master decorators will verify availability based on your chosen specifications upon submittal.</p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-links">
-            <a href="https://instagram.com" target="_blank">Instagram</a> | 
-            <a href="https://facebook.com" target="_blank">Facebook</a>
+    <div class="container builder">
+      <form class="builder__form" id="cake-form" novalidate>
+        <fieldset class="builder__step">
+          <legend><span class="step__num" aria-hidden="true">1</span> Size</legend>
+          <div class="options" id="options-size"></div>
+        </fieldset>
+        <fieldset class="builder__step">
+          <legend><span class="step__num" aria-hidden="true">2</span> Flavour</legend>
+          <div class="options" id="options-flavour"></div>
+        </fieldset>
+        <fieldset class="builder__step">
+          <legend><span class="step__num" aria-hidden="true">3</span> Finish</legend>
+          <div class="options" id="options-finish"></div>
+        </fieldset>
+        <div class="builder__step">
+          <label class="field-label" for="message"><span class="step__num" aria-hidden="true">4</span> Message on the cake <span class="optional">(optional)</span></label>
+          <div class="input-with-count">
+            <input class="input" type="text" id="message" name="message" autocomplete="off" placeholder="Happy birthday, Sara!" aria-describedby="message-count">
+            <span class="input-count" id="message-count">0/30</span>
+          </div>
         </div>
-        <div class="footer-email">
-            Contact us via email: <a href="mailto:info@munamiicakery.com">info@munamiicakery.com</a>
-        </div>
-    </footer>
+        <button class="btn btn--primary btn--block builder__mobile-submit" type="submit">Add cake to bag</button>
+      </form>
 
-    <!-- Include JavaScript for interactive state logic computation -->
-    <script src="builder.js"></script>
+      <aside class="builder__summary" aria-labelledby="summary-title">
+        <div class="summary-card">
+          <svg class="cake-preview" id="cake-preview" role="img" aria-label="Cake preview"></svg>
+          <h2 id="summary-title" class="sr-only">Your cake</h2>
+          <dl class="summary-list">
+            <div><dt>Size</dt><dd id="summary-size"></dd></div>
+            <div><dt>Flavour</dt><dd id="summary-flavour"></dd></div>
+            <div><dt>Finish</dt><dd id="summary-finish"></dd></div>
+            <div><dt>Message</dt><dd id="summary-message"></dd></div>
+          </dl>
+          <p class="summary-total"><span>Price</span> <output id="cake-total" for="cake-form" aria-live="polite"></output></p>
+          <button class="btn btn--primary btn--block" type="submit" form="cake-form">Add cake to bag</button>
+          <p class="fine-print">Custom cakes need 2 days' notice. We'll confirm the design with you by email before baking.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <p class="site-footer__brand">Munamii <em>cakery</em></p>
+        <p>Small-batch cakes and cupcakes, baked to order in Malmö.</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Visit</h2>
+        <p>Södra Förstadsgatan 00<br>211 43 Malmö</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Pickup hours</h2>
+        <p>Tue–Sat 09:00–14:00<br>Sun–Mon closed</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Contact</h2>
+        <p><a href="mailto:orders@munamii-cakery.example">orders@munamii-cakery.example</a></p>
+      </div>
+    </div>
+    <div class="container site-footer__base">
+      <p>© <span data-year>2026</span> Munamii Cakery — a fictional bakery.</p>
+      <p>Portfolio project by <a href="https://github.com/Sp1zy/cakery">Christian Stråhle</a></p>
+    </div>
+  </footer>
+
+  <div id="live-region" class="sr-only" role="status" aria-live="polite"></div>
 </body>
 </html>

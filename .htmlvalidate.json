@@ -1,0 +1,10 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "no-redundant-role": "off",
+    "prefer-native-element": ["error", { "exclude": ["list"] }],
+    "no-inline-style": "off",
+    "void-style": "off",
+    "attribute-boolean-style": "off"
+  }
+}

@@ -1,137 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Munamii Cakery | Artisan Cakes & Cupcakes</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Munamii Cakery — handmade cakes &amp; cupcakes in Malmö</title>
+  <meta name="description" content="Small-batch cupcakes, celebration and wedding cakes baked to order in Malmö. Browse the menu, design your own cake and send an order request.">
+  <meta name="theme-color" content="#fdf7f0">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Munamii Cakery">
+  <meta property="og:title" content="Munamii Cakery — handmade cakes &amp; cupcakes in Malmö">
+  <meta property="og:description" content="Small-batch cupcakes, celebration and wedding cakes baked to order in Malmö. Browse the menu, design your own cake and send an order request.">
+  <meta property="og:image" content="https://sp1zy.github.io/cakery/assets/img/hero-960.webp">
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/pages/home.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <header>
-        <img src="images.jpeg" alt="Munamii Cakery logo" class="logo">
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="products.html">Products</a>
-            <a href="contact.html">Contact</a>
-            <a href="builder.html">Cake Builder</a>
-            <a href="products.html" class="cart-nav-link">
-                🛒 Bag (<span class="cart-badge">0</span>)
-            </a>
-        </nav>
-    </header>
-
-    <main>
-        <section class="hero-split-container">
-            
-            <div class="hero-left-content">
-                <span class="hero-tagline">✨ Premium Boutique Bakery</span>
-                <h1>Bespoke Pastries Handcrafted for Your Special Moments</h1>
-                <p>From luxurious multi-tier artisan wedding cakes to delicate gourmet daily cupcakes, we bring your sweet visions to life using finest organic ingredients.</p>
-                
-                <div class="hero-cta-buttons">
-                    <a href="products.html" class="hero-btn-primary">Explore Our Menu</a>
-                    <a href="builder.html" class="hero-btn-secondary">Order Custom Design</a>
-                </div>
-            </div>
-            
-            <div class="hero-right-visual">
-                <div class="hero-image-wrapper">
-                    <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=800&q=80" alt="Artisan Luxury Cake" class="main-hero-img">
-                    
-                    <div class="floating-review-badge">
-                        <span class="stars">⭐⭐⭐⭐⭐</span>
-                        <p><strong>5.0 Rating</strong> (140+ Local Reviews)</p>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-    </main>
-
-<!-- ======================================================= -->
-<!-- PREMIUM INTERACTIVE TESTIMONIAL GRID                    -->
-<!-- ======================================================= -->
-<section class="testimonials-section">
-    <div class="testimonials-intro">
-        <span class="about-tagline">✨ Customer Love</span>
-        <h2>Sweet Stories from Our Community</h2>
-        <p>See why Sweden trusts Munamii Cakery to sweeten life's most unforgettable milestones.</p>
-        
-        <!-- Interactive JavaScript Filtering Controls -->
-        <div class="testimonial-filters">
-            <button class="filter-btn active" data-filter="all">Show All Stories</button>
-            <button class="filter-btn" data-filter="wedding">Wedding Cakes</button>
-            <button class="filter-btn" data-filter="celebration">Celebrations</button>
-            <button class="filter-btn" data-filter="cupcakes">Cupcakes & Treats</button>
-        </div>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="assets/logo-mark.svg" alt="" width="40" height="45">
+        <span class="brand__text">Munamii <em>cakery</em></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Menu</a></li>
+          <li><a href="builder.html">Cake builder</a></li>
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="contact.html">Order &amp; contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <button class="bag-button" type="button" data-bag-open aria-label="Open bag, 0 items">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bag"></use></svg>
+          <span class="bag-button__label">Bag</span>
+          <span class="bag-button__count" data-bag-count>0</span>
+        </button>
+        <button class="nav-toggle icon-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+          <svg class="icon icon--open" aria-hidden="true" focusable="false"><use href="assets/icons.svg#menu"></use></svg>
+          <svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="assets/icons.svg#close"></use></svg>
+          <span class="sr-only">Menu</span>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- The Social Proof Dynamic Card Grid Grid Layout -->
-    <div class="testimonials-grid" id="testimonials-grid-wrapper">
-        
-        <!-- Card 1 (Wedding) -->
-        <div class="testimonial-card" data-category="wedding">
-            <div class="testimonial-header">
-                <span class="stars">⭐⭐⭐⭐⭐</span>
-                <span class="verified-badge">✓ Verified Client</span>
-            </div>
-            <p class="testimonial-quote">"The 3-Tier Grand Luxury cake Munamii designed for our wedding was an absolute masterpiece! Not only was it breathtakingly beautiful with the fresh floral cascade, but the Madagascar Vanilla & Raspberry layers were incredibly moist."</p>
-            <div class="testimonial-author">
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Sophia R." class="author-avatar">
-                <div class="author-info">
-                    <h4>Sophia & Marcus R.</h4>
-                    <p>Custom Wedding Cake</p>
-                </div>
-            </div>
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#heart"></use></svg> Baked to order in Malmö</p>
+          <h1>Cakes worth gathering&nbsp;for.</h1>
+          <p class="lead">Small-batch cupcakes, celebration cakes and tiered wedding cakes — made from scratch for your table, never sitting in a display case.</p>
+          <div class="button-row">
+            <a class="btn btn--primary" href="products.html">Browse the menu <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+            <a class="btn btn--secondary" href="builder.html">Design your own cake</a>
+          </div>
+          <ul class="hero__facts" role="list">
+            <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"></use></svg> Order 2 days ahead</li>
+            <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"></use></svg> Pick up Tue–Sat</li>
+          </ul>
         </div>
-
-        <!-- Card 2 (Cupcakes) -->
-        <div class="testimonial-card" data-category="cupcakes">
-            <div class="testimonial-header">
-                <span class="stars">⭐⭐⭐⭐⭐</span>
-                <span class="verified-badge">✓ Verified Client</span>
-            </div>
-            <p class="testimonial-quote">"I order a batch of the Red Velvet and Salted Caramel cupcakes every single time I host a weekend dinner party. The frosting crisp-edges look like fine art and the creaminess is perfectly balanced, never overly sweet!"</p>
-            <div class="testimonial-author">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="David K." class="author-avatar">
-                <div class="author-info">
-                    <h4>David K.</h4>
-                    <p>Assorted Gourmet Cupcakes</p>
-                </div>
-            </div>
+        <div class="hero__media">
+          <img src="assets/img/hero-960.webp" srcset="assets/img/hero-480.webp 480w, assets/img/hero-960.webp 960w"
+               sizes="(min-width: 900px) 440px, 90vw" width="960" height="1200" fetchpriority="high"
+               alt="Three-tier white wedding cake decorated with pink and cream garden roses">
+          <p class="hero__note"><strong>This week:</strong> Garden roses on every wedding tier</p>
         </div>
+      </div>
+    </section>
 
-        <!-- Card 3 (Celebration) -->
-        <div class="testimonial-card" data-category="celebration">
-            <div class="testimonial-header">
-                <span class="stars">⭐⭐⭐⭐⭐</span>
-                <span class="verified-badge">✓ Verified Client</span>
-            </div>
-            <p class="testimonial-quote">"Our daughter’s 1st birthday cake was amazing! The Belgian Chocolate fudge sponge was decadent, and working with the design studio using the live builder tool made coordinating from afar completely stress-free."</p>
-            <div class="testimonial-author">
-                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Elena P." class="author-avatar">
-                <div class="author-info">
-                    <h4>Elena P.</h4>
-                    <p>2-Tier Birthday Cake</p>
-                </div>
-            </div>
+    <section class="section" aria-labelledby="favourites-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Fan favourites</p>
+            <h2 id="favourites-title">What Malmö keeps ordering</h2>
+          </div>
+          <a class="text-link" href="products.html">See the full menu <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-right"></use></svg></a>
         </div>
+        <div class="product-grid" id="featured-grid"></div>
+      </div>
+    </section>
 
+    <section class="section section--tinted" aria-labelledby="teaser-title">
+      <div class="container teaser">
+        <svg class="cake-preview teaser__cake" id="teaser-cake" role="img" aria-label="Illustration of a three-tier cake with a floral cascade"></svg>
+        <div>
+          <p class="eyebrow"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sparkle"></use></svg> Cake builder</p>
+          <h2 id="teaser-title">Design your own celebration cake</h2>
+          <p>Pick the size, flavour and finish, add a message, and watch your cake take shape as you go. The price updates with every choice.</p>
+          <a class="btn btn--primary" href="builder.html">Start designing</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">No surprises</p>
+          <h2 id="how-title">How ordering works</h2>
+        </div>
+        <ol class="steps" role="list">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">1</span>
+            <h3>Fill your bag</h3>
+            <p>Add cupcakes and cakes from the menu, or design a cake of your own.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">2</span>
+            <h3>Send a request</h3>
+            <p>Choose a pickup day at least two days ahead. Your order opens as an email, ready to send.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">3</span>
+            <h3>Pick up &amp; pay</h3>
+            <p>We confirm by email, then you collect and pay in the shop, Tuesday to Saturday.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <p class="site-footer__brand">Munamii <em>cakery</em></p>
+        <p>Small-batch cakes and cupcakes, baked to order in Malmö.</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Visit</h2>
+        <p>Södra Förstadsgatan 00<br>211 43 Malmö</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Pickup hours</h2>
+        <p>Tue–Sat 09:00–14:00<br>Sun–Mon closed</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Contact</h2>
+        <p><a href="mailto:orders@munamii-cakery.example">orders@munamii-cakery.example</a></p>
+      </div>
     </div>
-</section>
+    <div class="container site-footer__base">
+      <p>© <span data-year>2026</span> Munamii Cakery — a fictional bakery.</p>
+      <p>Portfolio project by <a href="https://github.com/Sp1zy/cakery">Christian Stråhle</a></p>
+    </div>
+  </footer>
 
-
-    <footer>
-        <div class="footer-links">
-            <a href="https://instagram.com" target="_blank">Instagram</a> | 
-            <a href="https://facebook.com" target="_blank">Facebook</a>
-        </div>
-        <div class="footer-email">
-            Contact us via email: <a href="mailto:info@munamiicakery.com">info@munamiicakery.com</a>
-        </div>
-    </footer>
-
+  <div id="live-region" class="sr-only" role="status" aria-live="polite"></div>
 </body>
 </html>

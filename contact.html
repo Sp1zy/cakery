@@ -1,45 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us | Munamii Cakery</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order &amp; contact — Munamii Cakery</title>
+  <meta name="description" content="Send an order request for pickup in Malmö, Tuesday to Saturday. At least 2 days notice.">
+  <meta name="theme-color" content="#fdf7f0">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Munamii Cakery">
+  <meta property="og:title" content="Order &amp; contact — Munamii Cakery">
+  <meta property="og:description" content="Send an order request for pickup in Malmö, Tuesday to Saturday. At least 2 days notice.">
+  <meta property="og:image" content="https://sp1zy.github.io/cakery/assets/img/hero-960.webp">
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/pages/contact.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <header>
-        <img src="images.jpeg" alt="Munamii Cakery Logo" class="logo">
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="products.html">Products</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </header>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="assets/logo-mark.svg" alt="" width="40" height="45">
+        <span class="brand__text">Munamii <em>cakery</em></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Menu</a></li>
+          <li><a href="builder.html">Cake builder</a></li>
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="contact.html">Order &amp; contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <button class="bag-button" type="button" data-bag-open aria-label="Open bag, 0 items">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bag"></use></svg>
+          <span class="bag-button__label">Bag</span>
+          <span class="bag-button__count" data-bag-count>0</span>
+        </button>
+        <button class="nav-toggle icon-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+          <svg class="icon icon--open" aria-hidden="true" focusable="false"><use href="assets/icons.svg#menu"></use></svg>
+          <svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="assets/icons.svg#close"></use></svg>
+          <span class="sr-only">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <main>
-        <h1>Order Info & Contact</h1>
-        <div style="max-width: 600px; margin: 0 auto; background: #fff; padding: 25px; border-radius: 8px; border: 1px solid #eee;">
-            <p><strong>Home Delivery Service:</strong> Available across Stockholm and Malmö for an additional cost.</p>
-            <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
-            <p><strong>Pick Up Location:</strong> Via la Costa Avenue, Blue Port gated neighbourhood. (We will send you the GPS Location via WhatsApp.)</p>
-            <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
-            <p><strong>Notice:</strong> Orders must be placed 2 days before for greater security, processing, and availability.</p>
-            <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
-            <p><strong>Hours:</strong> Tuesday to Saturday, 9 a.m. to 2 p.m.</p>
+  <main id="main" tabindex="-1">
+    <section class="page-intro">
+      <div class="container">
+        <p class="eyebrow">Order &amp; contact</p>
+        <h1>Send an order request</h1>
+        <p class="lead">Fill in your details and pickup time. Your order opens as a ready-to-send email; we reply within one working day to confirm.</p>
+      </div>
+    </section>
+
+    <div class="container order" id="order">
+      <form class="order__form card" id="order-form" novalidate>
+        <h2>Your details</h2>
+        <div class="field">
+          <label for="name">Name</label>
+          <input class="input" id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+          <p class="field-error" id="name-error"></p>
         </div>
-    </main>
-
-    <footer>
-        <div class="footer-links">
-            <a href="https://instagram.com" target="_blank">Instagram</a> | 
-            <a href="https://facebook.com" target="_blank">Facebook</a>
+        <div class="field-row">
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+            <p class="field-error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="optional">(optional)</span></label>
+            <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-error">
+            <p class="field-error" id="phone-error"></p>
+          </div>
         </div>
-        <div class="footer-email">
-            Contact us via email: <a href="mailto:info@munamiicakery.com">info@munamiicakery.com</a>
+        <div class="field-row">
+          <div class="field">
+            <label for="pickupDate">Pickup day</label>
+            <input class="input" id="pickupDate" name="pickupDate" type="date" required aria-describedby="pickup-hint pickupDate-error">
+            <p class="field-hint" id="pickup-hint"></p>
+            <p class="field-error" id="pickupDate-error"></p>
+          </div>
+          <div class="field">
+            <label for="pickupTime">Pickup time</label>
+            <select class="input" id="pickupTime" name="pickupTime" required aria-describedby="pickupTime-error">
+              <option value="">Choose a time</option>
+            </select>
+            <p class="field-error" id="pickupTime-error"></p>
+          </div>
         </div>
-    </footer>
+        <div class="field">
+          <label for="notes">Anything we should know? <span class="optional">(optional)</span></label>
+          <textarea class="input" id="notes" name="notes" rows="4" placeholder="Allergies, colours, a photo idea you'll attach…"></textarea>
+        </div>
+        <button class="btn btn--primary" type="submit"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"></use></svg> Create order email</button>
 
+        <div class="order-done" id="order-done" tabindex="-1" hidden>
+          <h3><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg> Your email app should open now</h3>
+          <p>Send the email to place your request. Nothing opened? Copy the order below and email it to <a href="mailto:orders@munamii-cakery.example">orders@munamii-cakery.example</a>.</p>
+          <label class="sr-only" for="order-text">Order text</label>
+          <textarea class="input" id="order-text" rows="8" readonly></textarea>
+          <button class="btn btn--secondary btn--small" type="button" id="copy-order"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#copy"></use></svg> Copy order</button>
+        </div>
+      </form>
+
+      <aside class="order__aside">
+        <section class="card" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Your order</h2>
+          <div id="order-full" hidden>
+            <ul class="order-lines" id="order-lines" role="list"></ul>
+            <p class="summary-total"><span>Estimated total</span> <strong id="order-total"></strong></p>
+            <button class="link-btn" type="button" id="edit-bag">Edit bag</button>
+          </div>
+          <div id="order-empty">
+            <p>Your bag is empty. You can still send us a question, or <a href="products.html">browse the menu</a> first.</p>
+          </div>
+        </section>
+        <section class="card card--soft" aria-labelledby="info-heading">
+          <h2 id="info-heading">Good to know</h2>
+          <ul class="facts" role="list">
+            <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"></use></svg> Södra Förstadsgatan 00, 211 43 Malmö</li>
+            <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"></use></svg> Pickup Tue–Sat, 09:00–14:00</li>
+            <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#info"></use></svg> At least 2 days' notice, wedding cakes ideally 4 weeks</li>
+            <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"></use></svg> <a href="mailto:orders@munamii-cakery.example">orders@munamii-cakery.example</a></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <p class="site-footer__brand">Munamii <em>cakery</em></p>
+        <p>Small-batch cakes and cupcakes, baked to order in Malmö.</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Visit</h2>
+        <p>Södra Förstadsgatan 00<br>211 43 Malmö</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Pickup hours</h2>
+        <p>Tue–Sat 09:00–14:00<br>Sun–Mon closed</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Contact</h2>
+        <p><a href="mailto:orders@munamii-cakery.example">orders@munamii-cakery.example</a></p>
+      </div>
+    </div>
+    <div class="container site-footer__base">
+      <p>© <span data-year>2026</span> Munamii Cakery — a fictional bakery.</p>
+      <p>Portfolio project by <a href="https://github.com/Sp1zy/cakery">Christian Stråhle</a></p>
+    </div>
+  </footer>
+
+  <div id="live-region" class="sr-only" role="status" aria-live="polite"></div>
 </body>
 </html>
